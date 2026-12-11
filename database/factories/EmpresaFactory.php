@@ -14,9 +14,7 @@ class EmpresaFactory extends Factory
         return [
             'razao_social' => $this->faker->company(),
             'nome_fantasia' => $this->faker->companySuffix(),
-            'cnpj' => $this->faker->cnpj(false), // Requer fakerphp/faker pt_BR provider ou similar, mas o padrao pode falhar se não tiver
-            // Vamos usar numerify para garantir 14 digitos se o provider cnpj nao existir
-            // 'cnpj' => $this->faker->numerify('##############'),
+            'cnpj' => $this->faker->numerify('##############'),
             'logo_path' => null,
             'email_contato' => $this->faker->companyEmail(),
             'telefone_contato' => $this->faker->phoneNumber(),
