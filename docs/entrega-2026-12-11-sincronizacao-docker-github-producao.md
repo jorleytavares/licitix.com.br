@@ -37,8 +37,8 @@ O deploy cPanel copia apenas os diretórios e arquivos de runtime para `/home/cu
 
 ## Estado final de produção
 
-O GitHub está sincronizado no commit `b1b4bf6` (`fix: preparar runtime do laravel no cpanel`), e o cPanel foi atualizado e publicado a partir do repositório público `jorleytavares/licitix.com.br`, branch `master`, em `/home/curr6441/repositories/licitix.com.br`. O SHA publicado no cPanel é `b1b4bf67f10cbd4791994411c955232e947ff028`. O domínio adicional usa `/home/curr6441/licitix.com.br/public`; a regra de deploy não altera `/home/curr6441/public_html`, que pertence ao domínio principal da conta.
+O GitHub está sincronizado no commit `b150d86` (`fix: preservar handler php do cpanel`), e o cPanel foi atualizado e publicado a partir do repositório público `jorleytavares/licitix.com.br`, branch `master`, em `/home/curr6441/repositories/licitix.com.br`. O SHA publicado no cPanel é `b150d86e1c539f2419493754f36ef7923d30d76f`. O domínio adicional usa `/home/curr6441/licitix.com.br/public`; a regra de deploy não altera `/home/curr6441/public_html`, que pertence ao domínio principal da conta.
 
 O arquivo de banco existente em produção é SQLite e as migrações estavam aplicadas no momento da publicação. Nenhuma credencial de banco ou usuário administrador foi criada, alterada ou versionada nesta sincronização.
 
-Como validação mínima pós-publicação, `/up` e `/login` foram conferidos. Permanecem como validações funcionais futuras o login com credencial administrativa, radar e downloads privados; se certidões já existirem no disco público, o comando de migração deve ser acompanhado no log.
+Como validação mínima pós-publicação, `/up` e `/login` foram conferidos depois do deploy final, sem retorno ao erro de plataforma PHP. Permanecem como validações funcionais futuras o login com credencial administrativa, radar e downloads privados; se certidões já existirem no disco público, o comando de migração deve ser acompanhado no log.
