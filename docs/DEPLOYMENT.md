@@ -31,7 +31,7 @@ Cada push em `master` e cada pull request executa `.github/workflows/ci.yml`. O 
 
 ## Produção
 
-O projeto atual continua publicado em cPanel. O arquivo `.cpanel.yml` é a regra de deploy: copia somente os diretórios e arquivos de runtime para `/home/curr6441/licitix.com.br`, recria as pastas de runtime do Laravel, instala dependências sem `dev`, executa migrações, migra certidões antigas para o disco privado, atualiza caches e recria o link público de storage. O domínio adicional `licitix.com.br` deve usar `/home/curr6441/licitix.com.br/public` como DocumentRoot.
+O projeto atual continua publicado em cPanel. O arquivo `.cpanel.yml` é a regra de deploy: copia somente os diretórios e arquivos de runtime para `/home/curr6441/licitix.com.br`, recria as pastas de runtime do Laravel, reaplica o handler `ea-php84` no `public/.htaccess`, instala dependências sem `dev`, executa migrações, migra certidões antigas para o disco privado, atualiza caches e recria o link público de storage. O domínio adicional `licitix.com.br` deve usar `/home/curr6441/licitix.com.br/public` como DocumentRoot.
 
 A regra não altera `/home/curr6441/public_html`, pois esse caminho pertence ao domínio principal da conta cPanel.
 

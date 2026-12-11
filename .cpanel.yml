@@ -5,6 +5,7 @@ deployment:
     - /bin/cp -R app bootstrap config database lang public resources routes artisan composer.json composer.lock package.json package-lock.json vite.config.js $DEPLOYPATH
     - cd $DEPLOYPATH
     - /bin/mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
+    - if ! /bin/grep -q 'application/x-httpd-ea-php84' public/.htaccess; then /bin/printf '%s\n' '# php -- BEGIN cPanel-generated handler, do not edit' '# Define o pacote "ea-php84" como a linguagem padrão de programação "PHP".' 'AddHandler application/x-httpd-ea-php84 .php .php8 .phtml' '# php -- END cPanel-generated handler, do not edit' >> public/.htaccess; fi
     - /usr/local/bin/php -r "if (PHP_VERSION_ID < 80400) { fwrite(STDERR, 'Licitix exige PHP 8.4 ou superior.\n'); exit(1); }"
     - if command -v npm >/dev/null 2>&1; then npm ci --include=dev && npm run build; else echo 'npm não encontrado; usando os assets versionados'; fi
     - /usr/local/bin/composer install --no-dev --optimize-autoloader

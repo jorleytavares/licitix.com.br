@@ -8,7 +8,7 @@ Fonte de verdade: repositório GitHub `jorleytavares/licitix.com.br`
 
 O branch `master` é a fonte de verdade. O GitHub Actions valida o código em cada push e pull request. A produção permanece em cPanel e usa `.cpanel.yml` como regra de publicação.
 
-O deploy cPanel copia apenas os diretórios e arquivos de runtime para `/home/curr6441/licitix.com.br`, recria as pastas de runtime do Laravel, exige PHP 8.4+, instala dependências sem `dev`, executa migrações, migra documentos antigos para o disco privado e atualiza caches. O domínio adicional `licitix.com.br` deve apontar o DocumentRoot para `/home/curr6441/licitix.com.br/public`. O deploy não altera o `public_html` do domínio principal, não executa seeders nem cria credenciais padrão. O `.env` permanece provisionado no servidor e fora do Git; a `APP_KEY` foi gerada pelo Artisan no próprio servidor.
+O deploy cPanel copia apenas os diretórios e arquivos de runtime para `/home/curr6441/licitix.com.br`, recria as pastas de runtime do Laravel, reaplica o handler `ea-php84` no `public/.htaccess`, exige PHP 8.4+, instala dependências sem `dev`, executa migrações, migra documentos antigos para o disco privado e atualiza caches. O domínio adicional `licitix.com.br` deve apontar o DocumentRoot para `/home/curr6441/licitix.com.br/public`. O deploy não altera o `public_html` do domínio principal, não executa seeders nem cria credenciais padrão. O `.env` permanece provisionado no servidor e fora do Git; a `APP_KEY` foi gerada pelo Artisan no próprio servidor.
 
 ## Entregas realizadas
 
