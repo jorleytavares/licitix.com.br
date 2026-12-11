@@ -13,7 +13,7 @@ O **Licitix** é uma plataforma SaaS para gestão inteligente de licitações, f
 
 ### Pré-requisitos
 - **Laragon** instalado (recomendado para Windows).
-- **PHP 8.4** (configurado no Laragon).
+- **PHP 8.4** (ou versão compatível com `composer.json` e `composer.lock`).
 - **MySQL 8.0+**.
 - **Composer** (Gerenciador de dependências PHP).
 
@@ -50,7 +50,8 @@ O **Licitix** é uma plataforma SaaS para gestão inteligente de licitações, f
 4. **Banco de Dados:**
    Execute as migrações e seeders para popular o banco com dados iniciais:
    ```bash
-   php artisan migrate --seed
+   php artisan migrate --force
+   php artisan app:create-admin
    ```
 
 5. **Execução do Servidor:**
@@ -89,6 +90,10 @@ O **Licitix** é uma plataforma SaaS para gestão inteligente de licitações, f
 - **Visualização:** Foi criada uma rota `/prd/view` (via `web.php`) para facilitar a consulta dos requisitos diretamente pelo navegador.
 
 ## 4. Troubleshooting (Resolução de Problemas)
+
+### Docker
+
+O ambiente reproduzível está em `Dockerfile` e `docker-compose.yml`, com PHP 8.4, MySQL 8.0, fila e scheduler. Consulte `docs/DEPLOYMENT.md` para o fluxo completo de validação e publicação.
 
 ### Erro 503 (Service Unavailable)
 - **Causa:** Conflito de portas (80/443) com outros serviços ou configuração do Apache no Laragon.

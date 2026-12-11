@@ -26,7 +26,10 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index(['uf', 'status']);
-            $table->fullText('objeto');
+            // Fulltext index not supported in SQLite
+            if (config('database.default') !== 'sqlite') {
+                $table->fullText('objeto');
+            }
         });
     }
 

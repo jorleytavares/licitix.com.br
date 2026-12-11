@@ -166,21 +166,22 @@
                                     @foreach($proposta->documentos as $doc)
                                     <div class="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-200">
                                         <div class="flex items-center gap-3 overflow-hidden">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                            </svg>
-                                            <div class="min-w-0">
-                                                <p class="text-sm font-medium text-gray-700 truncate" title="{{ $doc->nome_original }}">{{ $doc->nome_original }}</p>
-                                                <p class="text-xs text-gray-500">{{ $doc->tipo }}</p>
-                                            </div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-medium text-gray-700 truncate" title="{{ $doc->nome_original }}">{{ $doc->nome_original }}</p>
+                                            <p class="text-xs text-gray-500">{{ $doc->tipo }} - {{ $doc->created_at->format('d/m/Y H:i') }}</p>
                                         </div>
-                                        <div class="flex items-center gap-2">
-                                            <a href="{{ asset('storage/' . $doc->caminho_arquivo) }}" target="_blank" class="text-blue-600 hover:text-blue-800" title="Baixar">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                                                </svg>
-                                            </a>
-                                            <form action="{{ route('propostas.documentos.destroy', $doc->id) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja remover este documento?');">
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <!-- Link de Download Seguro -->
+                                        <a href="{{ route('propostas.documentos.download', ['proposta' => $proposta->id, 'documento' => $doc->id]) }}" target="_blank" class="text-blue-600 hover:text-blue-800" title="Baixar">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                            </svg>
+                                        </a>
+                                        <form action="{{ route('propostas.documentos.destroy', ['proposta' => $proposta->id, 'documento' => $doc->id]) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja remover este documento?');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="text-red-600 hover:text-red-800" title="Remover">

@@ -34,7 +34,8 @@ A documentação completa do projeto pode ser encontrada na pasta `docs/`:
 
 3. **Banco de Dados:**
    ```bash
-   php artisan migrate --seed
+   php artisan migrate --force
+   php artisan app:create-admin
    ```
 
 4. **Executar:**
@@ -49,3 +50,18 @@ O arquivo de requisitos `PRD.json` está disponível na raiz do projeto (ou dire
 
 ---
 Desenvolvido com Laravel 12.x e PHP 8.4.
+
+## Docker
+
+Para executar o ambiente reproduzível com PHP 8.4, MySQL 8.0, fila e scheduler:
+
+```bash
+docker compose up --build -d
+docker compose exec app php artisan app:create-admin
+```
+
+A aplicação fica disponível em `http://localhost:8080`. As credenciais do banco no Compose são somente de desenvolvimento.
+
+## Publicação
+
+O branch `master` é a fonte de verdade. O CI do GitHub valida cada push e pull request. A produção continua no cPanel e segue as tarefas do `.cpanel.yml`; não faça `migrate --seed` em produção e nunca versione `.env` ou credenciais.

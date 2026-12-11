@@ -153,9 +153,22 @@ class PropostasController extends Controller
         return back()->with('success', 'Documento adicionado com sucesso!');
     }
 
-    public function destroyDocumento($id, PropostaService $service)
+    public function downloadDocumento($id, $documentoId)
     {
-        $documento = \App\Models\PropostaDocumento::findOrFail($id);
+        $proposta = \App\Models\Proposta::findOrFail($id);
+        $documento = $proposta->documentos()->findOrFail($documentoId);
+
+        if (!\Illuminate\Support\Facades\Storage::disk('local')->exists($documento->caminho_arquivo)) {
+            abort(404, 'Arquivo não encontrado.');
+        }
+
+        return \Illuminate\Support\Facades\Storage::disk('local')->download($documento->caminho_arquivo, $documento->nome_original);
+    }
+
+    public function destroyDocumento($propostaId, $documentoId, PropostaService $service)
+    {
+        $proposta = \App\Models\Proposta::findOrFail($propostaId);
+        $documento = $proposta->documentos()->findOrFail($documentoId);
         $service->removerDocumento($documento);
 
         return back()->with('success', 'Documento removido com sucesso!');

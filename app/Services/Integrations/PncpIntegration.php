@@ -3,6 +3,7 @@
 namespace App\Services\Integrations;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Carbon\Carbon;
 
@@ -77,7 +78,7 @@ class PncpIntegration implements IntegrationInterface
                         $params['pagina'] = $p;
                     }
                     
-                    $response = Http::withOptions(['verify' => false])->get($this->baseUrl, $params);
+                    $response = Http::timeout(20)->retry(2, 500)->get($this->baseUrl, $params);
     
                     if (!$response->successful()) {
                         // Se falhar uma modalidade, tenta as outras
@@ -232,8 +233,8 @@ class PncpIntegration implements IntegrationInterface
                 ['path' => route('radar.index'), 'query' => request()->query()]
             );
 
-        } catch (\Exception $e) {
-            // \Log::error('Erro PNCP: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::warning('Falha ao consultar o PNCP.', ['exception' => $e]);
         }
 
         return new LengthAwarePaginator([], 0, 15, 1);
@@ -252,24 +253,28 @@ class PncpIntegration implements IntegrationInterface
             $urlContratacao = "https://pncp.gov.br/api/consulta/v1/contratacoes/{$cnpj}/{$ano}/{$sequencial}";
             
             try {
-                $response = Http::withOptions(['verify' => false])->get($urlContratacao);
+                $response = Http::timeout(20)->retry(2, 500)->get($urlContratacao);
 
                 if ($response->successful()) {
                     return $this->mapDetalhes($response->json(), $id, $sequencial, $cnpj, $ano, 'contratacao');
                 }
-            } catch (\Exception $e) {}
+            } catch (\Throwable $e) {
+                Log::notice('Endpoint de contratação do PNCP indisponível.', ['exception' => $e]);
+            }
 
             // 2. Se falhar (ex: 404), tenta endpoint de Compra/Edital (Avisos de Licitação)
             // Geralmente usado quando temos apenas sequencialCompra
             $urlCompra = "https://pncp.gov.br/api/consulta/v1/orgaos/{$cnpj}/compras/{$ano}/{$sequencial}";
             
             try {
-                $response = Http::withOptions(['verify' => false])->get($urlCompra);
+                $response = Http::timeout(20)->retry(2, 500)->get($urlCompra);
 
                 if ($response->successful()) {
                     return $this->mapDetalhes($response->json(), $id, $sequencial, $cnpj, $ano, 'compra');
                 }
-            } catch (\Exception $e) {}
+            } catch (\Throwable $e) {
+                Log::notice('Endpoint de compra do PNCP indisponível.', ['exception' => $e]);
+            }
         }
 
         // Fallback final de erro
@@ -302,7 +307,7 @@ class PncpIntegration implements IntegrationInterface
                 $urlItems = "https://pncp.gov.br/api/consulta/v1/orgaos/{$cnpj}/compras/{$ano}/{$sequencial}/itens";
             }
             
-            $responseItems = Http::withOptions(['verify' => false])->get($urlItems);
+            $responseItems = Http::timeout(20)->retry(2, 500)->get($urlItems);
             
             if ($responseItems->successful()) {
                 $itemsData = $responseItems->json();
@@ -317,7 +322,9 @@ class PncpIntegration implements IntegrationInterface
                     ];
                 })->toArray();
             }
-        } catch (\Exception $e) {}
+        } catch (\Throwable $e) {
+            Log::warning('Falha ao carregar itens do PNCP.', ['exception' => $e]);
+        }
 
         // Busca Arquivos
         $arquivos = [];
@@ -329,7 +336,7 @@ class PncpIntegration implements IntegrationInterface
                 $urlArquivos = "https://pncp.gov.br/api/consulta/v1/orgaos/{$cnpj}/compras/{$ano}/{$sequencial}/arquivos";
             }
             
-            $responseArquivos = Http::withOptions(['verify' => false])->get($urlArquivos);
+            $responseArquivos = Http::timeout(20)->retry(2, 500)->get($urlArquivos);
             
             if ($responseArquivos->successful()) {
                 $arquivosData = $responseArquivos->json();
@@ -342,7 +349,9 @@ class PncpIntegration implements IntegrationInterface
                     ];
                 })->toArray();
             }
-        } catch (\Exception $e) {}
+        } catch (\Throwable $e) {
+            Log::warning('Falha ao carregar arquivos do PNCP.', ['exception' => $e]);
+        }
 
         // Link Original
         $linkId = $item['id'] ?? $item['numeroControlePNCP'] ?? $sequencial;

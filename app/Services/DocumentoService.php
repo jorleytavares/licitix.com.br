@@ -30,7 +30,7 @@ class DocumentoService
     public function criarDocumento(array $dados, UploadedFile $arquivo): Documento
     {
         return DB::transaction(function () use ($dados, $arquivo) {
-            $path = $arquivo->store('documentos', 'public');
+            $path = $arquivo->store('documentos', 'local');
 
             return Documento::create([
                 'nome' => $dados['nome'],
@@ -50,8 +50,8 @@ class DocumentoService
     public function deletarDocumento(Documento $documento): ?bool
     {
         return DB::transaction(function () use ($documento) {
-            if (Storage::disk('public')->exists($documento->caminho_arquivo)) {
-                Storage::disk('public')->delete($documento->caminho_arquivo);
+            if (Storage::disk('local')->exists($documento->caminho_arquivo)) {
+                Storage::disk('local')->delete($documento->caminho_arquivo);
             }
             
             return $documento->delete();

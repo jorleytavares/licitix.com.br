@@ -44,8 +44,14 @@ class DocumentosController extends Controller
 
     public function download(Documento $documento)
     {
-        // EmpresaScope já protege o acesso
-        return response()->download(storage_path('app/public/' . $documento->caminho_arquivo));
+        if (!\Illuminate\Support\Facades\Storage::disk('local')->exists($documento->caminho_arquivo)) {
+            abort(404, 'Arquivo não encontrado.');
+        }
+
+        return \Illuminate\Support\Facades\Storage::disk('local')->download(
+            $documento->caminho_arquivo,
+            $documento->nome
+        );
     }
 
     public function destroy(Documento $documento)

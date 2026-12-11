@@ -36,7 +36,7 @@ class PropostaDocumentoTest extends TestCase
         ]);
         
         $this->actingAs($this->user);
-        Storage::fake('public');
+        Storage::fake('local');
     }
 
     public function test_adicionar_documento_com_sucesso()
@@ -53,7 +53,7 @@ class PropostaDocumentoTest extends TestCase
             'nome_original' => 'documento.pdf'
         ]);
 
-        Storage::disk('public')->assertExists($documento->caminho_arquivo);
+        Storage::disk('local')->assertExists($documento->caminho_arquivo);
     }
 
     public function test_remover_documento_com_sucesso()
@@ -64,11 +64,11 @@ class PropostaDocumentoTest extends TestCase
         $documento = $this->service->adicionarDocumento($this->proposta, $dados, $arquivo);
         
         // Verifica se existe antes de remover
-        Storage::disk('public')->assertExists($documento->caminho_arquivo);
+        Storage::disk('local')->assertExists($documento->caminho_arquivo);
 
         $this->service->removerDocumento($documento);
 
         $this->assertDatabaseMissing('proposta_documentos', ['id' => $documento->id]);
-        Storage::disk('public')->assertMissing($documento->caminho_arquivo);
+        Storage::disk('local')->assertMissing($documento->caminho_arquivo);
     }
 }

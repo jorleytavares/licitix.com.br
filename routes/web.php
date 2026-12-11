@@ -94,7 +94,10 @@ Route::middleware(['auth'])->group(function () {
         Route::post('{proposta}/documentos', [PropostasController::class, 'storeDocumento'])
             ->name('propostas.documentos.store');
         
-        Route::delete('documentos/{documento}', [PropostasController::class, 'destroyDocumento'])
+        Route::get('{proposta}/documentos/{documento}/download', [PropostasController::class, 'downloadDocumento'])
+            ->name('propostas.documentos.download');
+
+        Route::delete('{proposta}/documentos/{documento}', [PropostasController::class, 'destroyDocumento'])
             ->name('propostas.documentos.destroy');
     });
 

@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\Empresa;
-use Illuminate\Support\Facades\Hash;
 
 class AdminSeeder extends Seeder
 {
@@ -14,30 +13,26 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        // Criar Empresa
-        $empresa = Empresa::create([
-            'razao_social' => 'Licitix Soluções LTDA',
-            'nome_fantasia' => 'Licitix',
-            'cnpj' => '00.000.000/0001-00',
+        $email = env('LICITIX_ADMIN_EMAIL');
+        $password = env('LICITIX_ADMIN_PASSWORD');
+        $cnpj = env('LICITIX_ADMIN_CNPJ');
+
+        if (! $email || ! $password || ! $cnpj) {
+            throw new \RuntimeException('Defina LICITIX_ADMIN_EMAIL, LICITIX_ADMIN_PASSWORD e LICITIX_ADMIN_CNPJ para criar o administrador.');
+        }
+
+        $empresa = Empresa::firstOrCreate(['cnpj' => $cnpj], [
+            'razao_social' => env('LICITIX_ADMIN_RAZAO_SOCIAL', 'Licitix'),
+            'nome_fantasia' => env('LICITIX_ADMIN_NOME_FANTASIA', 'Licitix'),
+            'cnpj' => $cnpj,
             'plano' => 'enterprise',
             'status' => 'ativa',
         ]);
 
-        // Criar Usuário Admin
-        User::create([
-            'nome' => 'Administrador',
-            'email' => 'admin@licitix.com.br',
-            'password' => Hash::make('password'),
-            'empresa_id' => $empresa->id,
-            'role' => 'admin_empresa',
-            'ativo' => true,
-        ]);
-
-        // Criar Usuário Teste (para o usuário logar se preferir)
-        User::create([
-            'nome' => 'Usuário Teste',
-            'email' => 'contato@hostamazonas.com.br',
-            'password' => Hash::make('password'),
+        User::firstOrCreate(['email' => $email], [
+            'nome' => env('LICITIX_ADMIN_NOME', 'Administrador'),
+            'email' => $email,
+            'password' => $password,
             'empresa_id' => $empresa->id,
             'role' => 'admin_empresa',
             'ativo' => true,

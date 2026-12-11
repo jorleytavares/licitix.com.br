@@ -17,8 +17,8 @@ return new class extends Migration
 
         Schema::create('propostas', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('empresa_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('licitacao_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('empresa_id')->constrained('empresas')->cascadeOnDelete();
+            $table->foreignId('licitacao_id')->constrained('licitacoes')->cascadeOnDelete();
             $table->string('codigo')->unique();
             $table->enum('status', ['rascunho', 'enviada', 'ganha', 'perdida'])->default('rascunho');
             $table->decimal('valor_total', 14, 2)->default(0);

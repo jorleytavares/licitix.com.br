@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (config('database.default') === 'sqlite') {
+            return;
+        }
+
         Schema::table('propostas', function (Blueprint $table) {
             // Drop the incorrect foreign key referencing 'licitacaos'
             $table->dropForeign('propostas_licitacao_id_foreign');

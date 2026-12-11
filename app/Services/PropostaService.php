@@ -184,7 +184,8 @@ class PropostaService
     public function adicionarDocumento(Proposta $proposta, array $dados, $arquivo): \App\Models\PropostaDocumento
     {
         return DB::transaction(function () use ($proposta, $dados, $arquivo) {
-            $path = $arquivo->store('propostas/' . $proposta->id, 'public');
+            // Armazena no disco 'local' (storage/app/private) em vez de 'public'
+            $path = $arquivo->store('propostas/' . $proposta->id, 'local');
 
             return $proposta->documentos()->create([
                 'tipo' => $dados['tipo'],
@@ -200,8 +201,8 @@ class PropostaService
     public function removerDocumento(\App\Models\PropostaDocumento $documento): void
     {
         DB::transaction(function () use ($documento) {
-            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($documento->caminho_arquivo)) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($documento->caminho_arquivo);
+            if (\Illuminate\Support\Facades\Storage::disk('local')->exists($documento->caminho_arquivo)) {
+                \Illuminate\Support\Facades\Storage::disk('local')->delete($documento->caminho_arquivo);
             }
             $documento->delete();
         });

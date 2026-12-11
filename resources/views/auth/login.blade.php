@@ -24,6 +24,14 @@
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
+        <!-- Show Password -->
+        <div class="block mt-2">
+            <label for="show_password" class="inline-flex items-center">
+                <input id="show_password" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" onclick="togglePassword()">
+                <span class="ms-2 text-sm text-gray-600">{{ __('Mostrar senha') }}</span>
+            </label>
+        </div>
+
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
@@ -44,4 +52,15 @@
             </x-primary-button>
         </div>
     </form>
+
+    <script>
+        function togglePassword() {
+            var x = document.getElementById("password");
+            if (x.type === "password") {
+                x.type = "text";
+            } else {
+                x.type = "password";
+            }
+        }
+    </script>
 </x-guest-layout>

@@ -185,7 +185,11 @@ class PainelService
                 'rascunho' => Proposta::where('status', 'identificada')->count(),
             ],
 
-            'grafico_faturamento' => \App\Models\Faturamento::selectRaw("DATE_FORMAT(data_pagamento, '%m/%Y') as mes, sum(valor) as total")
+            'grafico_faturamento' => \App\Models\Faturamento::selectRaw(
+                (\Illuminate\Support\Facades\DB::connection()->getDriverName() === 'sqlite'
+                    ? "strftime('%m/%Y', data_pagamento)"
+                    : "DATE_FORMAT(data_pagamento, '%m/%Y')") . " as mes, sum(valor) as total"
+            )
                 ->where('status', 'pago')
                 ->where('data_pagamento', '>=', now()->subMonths(6))
                 ->whereHas('proposta', function($q) {

@@ -47,6 +47,10 @@ class PropostaDocGeneratorTest extends TestCase
 
     public function test_gerar_docx_com_sucesso()
     {
+        if (!class_exists('ZipArchive')) {
+            $this->markTestSkipped('ZipArchive class not found');
+        }
+
         $path = $this->service->gerarDocx($this->proposta);
 
         $this->assertFileExists($path);
@@ -64,6 +68,10 @@ class PropostaDocGeneratorTest extends TestCase
     
     public function test_rota_download_docx()
     {
+        if (!class_exists('ZipArchive')) {
+            $this->markTestSkipped('ZipArchive class not found');
+        }
+
         $response = $this->get(route('propostas.gerar-docx', $this->proposta->id));
         
         $response->assertStatus(200);

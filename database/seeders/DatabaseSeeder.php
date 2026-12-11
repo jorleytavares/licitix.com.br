@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +14,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (! app()->environment('local', 'testing')) {
+            $this->command?->warn('Seeders de demonstração desabilitados fora dos ambientes local e de testes.');
+            return;
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (! env('LICITIX_ADMIN_EMAIL') || ! env('LICITIX_ADMIN_PASSWORD') || ! env('LICITIX_ADMIN_CNPJ')) {
+            $this->command?->warn('Admin não criado: defina LICITIX_ADMIN_EMAIL, LICITIX_ADMIN_PASSWORD e LICITIX_ADMIN_CNPJ.');
+            return;
+        }
+
+        $this->call(AdminSeeder::class);
     }
 }
