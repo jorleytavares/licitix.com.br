@@ -8,7 +8,7 @@ Fonte de verdade: repositório GitHub `jorleytavares/licitix.com.br`
 
 O branch `master` é a fonte de verdade. O GitHub Actions valida o código em cada push e pull request. A produção permanece em cPanel e usa `.cpanel.yml` como regra de publicação.
 
-O deploy cPanel copia apenas os diretórios e arquivos de runtime, exige PHP 8.4+, instala dependências sem `dev`, executa migrações, migra documentos antigos para o disco privado, atualiza caches e recria o link `public_html`. O deploy não executa seeders nem cria credenciais padrão.
+O deploy cPanel copia apenas os diretórios e arquivos de runtime para `/home/curr6441/licitix.com.br`, exige PHP 8.4+, instala dependências sem `dev`, executa migrações, migra documentos antigos para o disco privado e atualiza caches. O domínio adicional `licitix.com.br` deve apontar o DocumentRoot para `/home/curr6441/licitix.com.br/public`. O deploy não altera o `public_html` do domínio principal, não executa seeders nem cria credenciais padrão.
 
 ## Entregas realizadas
 
@@ -34,6 +34,8 @@ O deploy cPanel copia apenas os diretórios e arquivos de runtime, exige PHP 8.4
 
 ## Pendências de produção
 
-O GitHub está sincronizado no commit `273f591`, mas a publicação efetiva ainda não foi confirmada. A verificação pública retornou `200` com título `Index of /` na raiz, enquanto `/up` e `/login` retornaram `404`; isso indica que o domínio não está servindo a aplicação Licitix e pode estar com o DocumentRoot/listagem de diretório incorreto. É necessário confirmar no painel/log do cPanel que o repositório está conectado ao `master`, que o hook executou com PHP 8.4+ e que `/home/curr6441/public_html` aponta para `/home/curr6441/licitix.com.br/public`.
+O GitHub está sincronizado no commit `bcc4518`. O cPanel já está conectado ao repositório público `jorleytavares/licitix.com.br`, branch `master`, em `/home/curr6441/repositories/licitix.com.br`, e recebeu o commit `bcc451824d9ffae3186c116feecde4894d8bdb48`. O domínio adicional já existe em `/home/curr6441/licitix.com.br`, mas seu DocumentRoot precisa ser `/home/curr6441/licitix.com.br/public`. A regra de deploy não altera `/home/curr6441/public_html`, que pertence ao domínio principal da conta.
+
+Antes da publicação final, ajustar o DocumentRoot do addon no cPanel e executar `Deploy HEAD Commit` para o commit conectado. Depois, conferir `/up`, login e os fluxos privados.
 
 Após a publicação, conferir `/up`, login, radar, downloads privados e o log do cPanel. Se certidões já existirem no disco público, o comando de migração deve ser acompanhado no log.
