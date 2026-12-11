@@ -30,9 +30,10 @@ O deploy cPanel copia apenas os diretórios e arquivos de runtime, exige PHP 8.4
 - Endpoint Docker `/up`: HTTP 200.
 - `php artisan migrate:status`: migrações aplicadas.
 - Suíte em contêiner PHP 8.4 com SQLite: 64 testes, 199 asserções, todos aprovados.
+- CI do GitHub no commit final `273f591`: concluído com sucesso.
 
 ## Pendências de produção
 
-O código e a regra de publicação estão prontos para o push. Ainda é necessário confirmar no painel/log do cPanel que o repositório está conectado ao `master` e que o hook executou com PHP 8.4+. A URL pública e os logs do servidor não estavam disponíveis nesta sessão; portanto, a publicação efetiva e a verificação pública ficam como etapa de homologação pós-push.
+O GitHub está sincronizado no commit `273f591`, mas a publicação efetiva ainda não foi confirmada. A verificação pública retornou `200` com título `Index of /` na raiz, enquanto `/up` e `/login` retornaram `404`; isso indica que o domínio não está servindo a aplicação Licitix e pode estar com o DocumentRoot/listagem de diretório incorreto. É necessário confirmar no painel/log do cPanel que o repositório está conectado ao `master`, que o hook executou com PHP 8.4+ e que `/home/curr6441/public_html` aponta para `/home/curr6441/licitix.com.br/public`.
 
 Após a publicação, conferir `/up`, login, radar, downloads privados e o log do cPanel. Se certidões já existirem no disco público, o comando de migração deve ser acompanhado no log.
