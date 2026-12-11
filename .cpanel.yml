@@ -4,6 +4,7 @@ deployment:
     - export DEPLOYPATH=/home/curr6441/licitix.com.br
     - /bin/cp -R app bootstrap config database lang public resources routes artisan composer.json composer.lock package.json package-lock.json vite.config.js $DEPLOYPATH
     - cd $DEPLOYPATH
+    - /bin/mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
     - /usr/local/bin/php -r "if (PHP_VERSION_ID < 80400) { fwrite(STDERR, 'Licitix exige PHP 8.4 ou superior.\n'); exit(1); }"
     - if command -v npm >/dev/null 2>&1; then npm ci --include=dev && npm run build; else echo 'npm não encontrado; usando os assets versionados'; fi
     - /usr/local/bin/composer install --no-dev --optimize-autoloader

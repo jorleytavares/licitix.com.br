@@ -31,9 +31,11 @@ Cada push em `master` e cada pull request executa `.github/workflows/ci.yml`. O 
 
 ## Produção
 
-O projeto atual continua publicado em cPanel. O arquivo `.cpanel.yml` é a regra de deploy: copia somente os diretórios e arquivos de runtime para `/home/curr6441/licitix.com.br`, instala dependências sem `dev`, executa migrações, migra certidões antigas para o disco privado, atualiza caches e recria o link público de storage. O domínio adicional `licitix.com.br` deve usar `/home/curr6441/licitix.com.br/public` como DocumentRoot.
+O projeto atual continua publicado em cPanel. O arquivo `.cpanel.yml` é a regra de deploy: copia somente os diretórios e arquivos de runtime para `/home/curr6441/licitix.com.br`, recria as pastas de runtime do Laravel, instala dependências sem `dev`, executa migrações, migra certidões antigas para o disco privado, atualiza caches e recria o link público de storage. O domínio adicional `licitix.com.br` deve usar `/home/curr6441/licitix.com.br/public` como DocumentRoot.
 
 A regra não altera `/home/curr6441/public_html`, pois esse caminho pertence ao domínio principal da conta cPanel.
+
+O `.env` de produção é provisionado diretamente no servidor e não é copiado pelo deploy. Na primeira configuração, o arquivo deve conter pelo menos `APP_KEY=` antes de executar `php artisan key:generate --force`; a chave gerada não deve ser exibida, versionada ou transferida para o GitHub. O banco e demais integrações de produção devem permanecer definidos somente nesse `.env`.
 
 O deploy não executa `migrate --seed` e não cria usuário padrão. Para criar um administrador, use:
 

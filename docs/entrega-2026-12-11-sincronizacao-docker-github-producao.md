@@ -8,7 +8,7 @@ Fonte de verdade: repositório GitHub `jorleytavares/licitix.com.br`
 
 O branch `master` é a fonte de verdade. O GitHub Actions valida o código em cada push e pull request. A produção permanece em cPanel e usa `.cpanel.yml` como regra de publicação.
 
-O deploy cPanel copia apenas os diretórios e arquivos de runtime para `/home/curr6441/licitix.com.br`, exige PHP 8.4+, instala dependências sem `dev`, executa migrações, migra documentos antigos para o disco privado e atualiza caches. O domínio adicional `licitix.com.br` deve apontar o DocumentRoot para `/home/curr6441/licitix.com.br/public`. O deploy não altera o `public_html` do domínio principal, não executa seeders nem cria credenciais padrão.
+O deploy cPanel copia apenas os diretórios e arquivos de runtime para `/home/curr6441/licitix.com.br`, recria as pastas de runtime do Laravel, exige PHP 8.4+, instala dependências sem `dev`, executa migrações, migra documentos antigos para o disco privado e atualiza caches. O domínio adicional `licitix.com.br` deve apontar o DocumentRoot para `/home/curr6441/licitix.com.br/public`. O deploy não altera o `public_html` do domínio principal, não executa seeders nem cria credenciais padrão. O `.env` permanece provisionado no servidor e fora do Git; a `APP_KEY` foi gerada pelo Artisan no próprio servidor.
 
 ## Entregas realizadas
 
@@ -30,12 +30,15 @@ O deploy cPanel copia apenas os diretórios e arquivos de runtime para `/home/cu
 - Endpoint Docker `/up`: HTTP 200.
 - `php artisan migrate:status`: migrações aplicadas.
 - Suíte em contêiner PHP 8.4 com SQLite: 64 testes, 199 asserções, todos aprovados.
-- CI do GitHub no commit final `273f591`: concluído com sucesso.
+- CI do GitHub no commit `bcc4518`: concluído com sucesso.
+- Publicação cPanel conectada ao repositório `/home/curr6441/repositories/licitix.com.br`, branch `master`.
+- DocumentRoot confirmado em `/home/curr6441/licitix.com.br/public`; o domínio está usando PHP 8.4.
+- Produção respondeu HTTP 200 em `/up` e apresentou a tela de login em `/login` após provisionar a `APP_KEY` e atualizar os caches.
 
-## Pendências de produção
+## Estado final de produção
 
-O GitHub está sincronizado no commit `bcc4518`. O cPanel já está conectado ao repositório público `jorleytavares/licitix.com.br`, branch `master`, em `/home/curr6441/repositories/licitix.com.br`, e recebeu o commit `bcc451824d9ffae3186c116feecde4894d8bdb48`. O domínio adicional já existe em `/home/curr6441/licitix.com.br`, mas seu DocumentRoot precisa ser `/home/curr6441/licitix.com.br/public`. A regra de deploy não altera `/home/curr6441/public_html`, que pertence ao domínio principal da conta.
+O GitHub está sincronizado no commit `3f4352c` (`fix: alinhar deploy ao dominio adicional do cpanel`), e o cPanel foi atualizado a partir do repositório público `jorleytavares/licitix.com.br`, branch `master`, em `/home/curr6441/repositories/licitix.com.br`. O domínio adicional usa `/home/curr6441/licitix.com.br/public`; a regra de deploy não altera `/home/curr6441/public_html`, que pertence ao domínio principal da conta.
 
-Antes da publicação final, ajustar o DocumentRoot do addon no cPanel e executar `Deploy HEAD Commit` para o commit conectado. Depois, conferir `/up`, login e os fluxos privados.
+O arquivo de banco existente em produção é SQLite e as migrações estavam aplicadas no momento da publicação. Nenhuma credencial de banco ou usuário administrador foi criada, alterada ou versionada nesta sincronização.
 
-Após a publicação, conferir `/up`, login, radar, downloads privados e o log do cPanel. Se certidões já existirem no disco público, o comando de migração deve ser acompanhado no log.
+Como validação mínima pós-publicação, `/up` e `/login` foram conferidos. Permanecem como validações funcionais futuras o login com credencial administrativa, radar e downloads privados; se certidões já existirem no disco público, o comando de migração deve ser acompanhado no log.
