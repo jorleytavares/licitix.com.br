@@ -37,7 +37,7 @@ O deploy cPanel copia apenas os diretórios e arquivos de runtime para `/home/cu
 
 ## Estado final de produção
 
-O GitHub está sincronizado no commit `3f4352c` (`fix: alinhar deploy ao dominio adicional do cpanel`), e o cPanel foi atualizado a partir do repositório público `jorleytavares/licitix.com.br`, branch `master`, em `/home/curr6441/repositories/licitix.com.br`. O domínio adicional usa `/home/curr6441/licitix.com.br/public`; a regra de deploy não altera `/home/curr6441/public_html`, que pertence ao domínio principal da conta.
+O GitHub está sincronizado no commit `b1b4bf6` (`fix: preparar runtime do laravel no cpanel`), e o cPanel foi atualizado e publicado a partir do repositório público `jorleytavares/licitix.com.br`, branch `master`, em `/home/curr6441/repositories/licitix.com.br`. O SHA publicado no cPanel é `b1b4bf67f10cbd4791994411c955232e947ff028`. O domínio adicional usa `/home/curr6441/licitix.com.br/public`; a regra de deploy não altera `/home/curr6441/public_html`, que pertence ao domínio principal da conta.
 
 O arquivo de banco existente em produção é SQLite e as migrações estavam aplicadas no momento da publicação. Nenhuma credencial de banco ou usuário administrador foi criada, alterada ou versionada nesta sincronização.
 
